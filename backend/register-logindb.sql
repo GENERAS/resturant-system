@@ -1,0 +1,16 @@
+-- Create users table
+CREATE TABLE IF NOT EXISTS `users` (
+  `userId` INT AUTO_INCREMENT PRIMARY KEY,
+  `username` VARCHAR(100) NOT NULL UNIQUE,
+  `email` VARCHAR(100) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create food table (if not exists)
+CREATE TABLE IF NOT EXISTS `food` (
+  `foodId` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(100) NOT NULL UNIQUE,
+  `price` DECIMAL(10, 2) NOT NULL,
+  `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
